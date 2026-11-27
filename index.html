@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fresh Fruits Store</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f8fff5;
+}
+
+/* Navbar */
+header {
+    background: #238b45;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+    font-size: 16px;
+}
+
+nav a:hover {
+    color: #ffdf55;
+}
+
+/* Hero Section */
+.hero {
+    min-height: 400px;
+    background: linear-gradient(120deg, #d7f8bc, #fff4c5);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 50px 8%;
+    flex-wrap: wrap;
+}
+
+.hero-content {
+    max-width: 500px;
+}
+
+.hero h1 {
+    color: #18763a;
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: #555;
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.btn {
+    background: #238b45;
+    color: white;
+    padding: 13px 28px;
+    text-decoration: none;
+    border-radius: 30px;
+    display: inline-block;
+}
+
+.btn:hover {
+    background: #145c2c;
+}
+
+.hero img {
+    width: 300px;
+    max-width: 100%;
+}
+
+/* Products */
+.products {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+.products h2 {
+    color: #18763a;
+    font-size: 35px;
+    margin-bottom: 35px;
+}
+
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px #00000015;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card img {
+    width: 150px;
+    height: 140px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #238b45;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #666;
+    margin-bottom: 12px;
+}
+
+.price {
+    color: #e77a16;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.card button {
+    background: #238b45;
+    color: white;
+    border: none;
+    padding: 11px 25px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.card button:hover {
+    background: #145c2c;
+}
+
+/* About */
+.about {
+    background: #e7f7df;
+    padding: 55px 10%;
+    text-align: center;
+}
+
+.about h2 {
+    color: #18763a;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.about p {
+    color: #555;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* Footer */
+footer {
+    background: #176b35;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+footer p {
+    margin: 8px;
+}
+
+/* Responsive */
+@media(max-width: 600px) {
+    header {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav {
+        text-align: center;
+        line-height: 2;
+    }
+
+    .hero {
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<header>
+    <div class="logo">🍎 FruitFresh</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Fresh Fruits, Healthy Life!</h1>
+        <p>
+            Enjoy fresh, delicious and natural fruits.
+            Bring health and happiness to your family
+            with our quality fruits.
+        </p>
+        <a href="#products" class="btn">Shop Now</a>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=500"
+         alt="Fresh fruits">
+</section>
+
+<!-- Products -->
+<section class="products" id="products">
+    <h2>Our Fresh Fruits</h2>
+
+    <div class="product-container">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=300" alt="Apple">
+            <h3>Fresh Apples</h3>
+            <p>Sweet and juicy red apples.</p>
+            <div class="price">₹120 / kg</div>
+            <button onclick="addToCart('Apples')">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=300" alt="Banana">
+            <h3>Fresh Bananas</h3>
+            <p>Healthy and naturally sweet.</p>
+            <div class="price">₹60 / dozen</div>
+            <button onclick="addToCart('Bananas')">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1547514701-42782101795e?w=300" alt="Orange">
+            <h3>Fresh Oranges</h3>
+            <p>Juicy oranges full of flavour.</p>
+            <div class="price">₹80 / kg</div>
+            <button onclick="addToCart('Oranges')">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?w=300" alt="Strawberry">
+            <h3>Strawberries</h3>
+            <p>Fresh and delicious strawberries.</p>
+            <div class="price">₹150 / box</div>
+            <button onclick="addToCart('Strawberries')">Add to Cart</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- About -->
+<section class="about" id="about">
+    <h2>About FruitFresh</h2>
+    <p>
+        FruitFresh is your destination for fresh and delicious fruits.
+        We believe in healthy living and provide quality fruits
+        to make your everyday life healthier and happier.
+    </p>
+</section>
+
+<!-- Footer -->
+<footer id="contact">
+    <h2>🍎 FruitFresh</h2>
+    <p>Fresh Fruits, Fresh Life!</p>
+    <p>Email: fruitfresh@example.com</p>
+    <p>© 2026 FruitFresh. All Rights Reserved.</p>
+</footer>
+
+<script>
+function addToCart(fruit) {
+    alert(fruit + " added to your cart!");
+}
+</script>
+
+</body>
+</html>
